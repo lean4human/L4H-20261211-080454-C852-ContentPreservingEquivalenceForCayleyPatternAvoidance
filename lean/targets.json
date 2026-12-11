@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080454-C852-ContentPreservingEquivalenceForCayleyPatternAvoidance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p$ and $q$ be Cayley permutation patterns of the same length. For every pair of nonnegative integers $n$ and $k$, let $\\mathrm{Cay}_k(p)[n]$ be the set of length-$n$ Cayley permutations with maximum letter exactly $k$ that avoid $p$, and define $\\mathrm{Cay}_k(q)[n]$ likewise.\n\nSuppose that\n$$\n\\lvert\\mathrm{Cay}_k(p)[n]\\rvert=\\lvert\\mathrm{Cay}_k(q)[n]\\rvert\n\\qquad\\text{for every }n,k\\ge 0.\n$$\nMust there, for every $n,k\\ge 0$, exist a bijection\n$$\nf_{n,k}\\colon\\mathrm{Cay}_k(p)[n]\\longrightarrow\\mathrm{Cay}_k(q)[n]\n$$\nsuch that, for every $w\\in\\mathrm{Cay}_k(p)[n]$ and every $a\\in[k]$, the letter $a$ occurs equally often in $w$ and $f_{n,k}(w)$? Equivalently, does Cayley-max-equivalence imply strong Cayley equivalence?",
+          "title": "Content-preserving equivalence for Cayley pattern avoidance",
+          "value": "The conjecture asks whether counts by host length and exact maximum already determine the counts within every fixed letter multiset, as witnessed by bijections preserving every letter multiplicity."
+        },
+        "zh": {
+          "statement": "设 $p$ 和 $q$ 是长度相同的 Cayley 排列模式。对每对非负整数 $n$ 和 $k$，以 $\\mathrm{Cay}_k(p)[n]$ 表示长度为 $n$、最大字母恰为 $k$ 且规避 $p$ 的 Cayley 排列集合，并同样定义 $\\mathrm{Cay}_k(q)[n]$。\n\n假设\n$$\n\\lvert\\mathrm{Cay}_k(p)[n]\\rvert=\\lvert\\mathrm{Cay}_k(q)[n]\\rvert\n\\qquad\\text{对所有 }n,k\\ge 0\\text{ 都成立}.\n$$\n是否对每对 $n,k\\ge 0$ 都存在双射\n$$\nf_{n,k}\\colon\\mathrm{Cay}_k(p)[n]\\longrightarrow\\mathrm{Cay}_k(q)[n]\n$$\n使得对每个 $w\\in\\mathrm{Cay}_k(p)[n]$ 和每个 $a\\in[k]$，字母 $a$ 在 $w$ 与 $f_{n,k}(w)$ 中的出现次数相同？换言之，Cayley 最大值等价是否蕴含强 Cayley 等价？",
+          "title": "Cayley 模式规避的保字母多重集等价性",
+          "value": "本猜想问，按宿主长度和确切最大字母统计的规避数，是否足以确定每个给定字母多重集内的规避数。所要求的双射保留每个字母的出现次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giulio Cerbai",
+          "Anders Claesson",
+          "Dana C. Ernst",
+          "Hannah Golab"
+        ],
+        "locator": "Section Eight, Conjecture Eight dot Five, printed page 295. The two equivalences and the exact maximum convention are defined on printed page 293.",
+        "path": "README.md",
+        "prior_credit": "Cerbai, Claesson, Ernst and Golab pose the Cayley conjecture. They credit Jelínek and Mansour for the corresponding word equivalences and the result for patterns of length at most six. The journal article transfers that result to Cayley permutations using Propositions Eight dot Three and Eight dot Four.",
+        "revision": "61baff2d0c632284e7f6c5eca8cb186209054471",
+        "sha256": "3966fef39b1714a04591aa72041b4b4026a235f6028d3364b9eee2863c060a9e"
+      },
+      "state": "preparing",
+      "target_digest": "de71bdf4de7bdb3343d35199459e25c6d441c6af24e75567be0673b24a10993d"
+    }
+  }
 }
