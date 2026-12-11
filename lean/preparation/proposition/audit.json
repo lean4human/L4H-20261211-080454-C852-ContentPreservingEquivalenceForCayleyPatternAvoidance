@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At pattern length zero only the two empty patterns satisfy surjectivity, and an empty pattern occurs in every host by the empty selection.",
+      "clause": "pattern-domain",
+      "conclusion": "The same pair of patterns appears in the counting premise and in the content-preserving conclusion for every host index pair.",
+      "definitions": "Shifting each Fin rank up by one identifies a surjective pattern with a Cayley permutation on the corresponding initial alphabet.",
+      "dependencies": "The translation uses natural numbers, finite ordered types and ordinary surjectivity, without any assumed equivalence theorem.",
+      "hypotheses": "Both patterns must be surjective onto their own alphabets. No equal-maximum assumption is included before the counting hypothesis.",
+      "nonvacuity": "At positive lengths the single-letter word and all permutations are legitimate pattern inputs. A pattern paired with itself satisfies the counting premise.",
+      "quantifiers": "The common length is one universally quantified natural number. The two letter alphabets are quantified independently.",
+      "scope_and_credit": "The equal-length restriction comes from the preamble on journal page 295. The Cayley pattern convention comes from Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sole host at zero length and zero alphabet size is the empty word before avoidance. A positive length with zero alphabet size or an alphabet larger than the length yields no hosts.",
+      "clause": "host-exact-maximum",
+      "conclusion": "Each type of avoiders keeps this exact-maximum restriction for both patterns, in the equality and in the two sides of the bijection.",
+      "definitions": "Surjectivity onto the rank alphabet expresses that the host image is exactly the full initial segment. The rank shift turns that size into its maximum for nonempty hosts.",
+      "dependencies": "Only finite function spaces and a subtype are used. The finiteness of a subtype does not depend on the truth of the conjecture.",
+      "hypotheses": "The host condition requires every letter of the alphabet to be used. It would be weaker to admit all words with letters bounded by the maximum.",
+      "nonvacuity": "For every positive length there is an all-ones host with maximum one. Such a host survives avoidance of any pattern longer than that host.",
+      "quantifiers": "A host length and a host alphabet size are separate arbitrary natural numbers, with one type of words for each ordered pair.",
+      "scope_and_credit": "This is the image-set definition on journal page 278 used with the exact-maximum avoidance strata on page 293.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A longer pattern cannot select enough distinct host positions. The empty selection witnesses containment of the empty pattern in every host.",
+      "clause": "scattered-containment-and-avoidance",
+      "conclusion": "Negation applies to the entire existence of a matching selection, so the subtype contains exactly the words avoiding the chosen pattern.",
+      "definitions": "Strict monotonicity chooses a scattered subsequence. The two equivalences preserve and reflect both strict order and equal letters, including ties.",
+      "dependencies": "The predicate uses only order and equality on finite ranks and a strictly monotone position map. It has no adjacency requirement.",
+      "hypotheses": "The pairwise comparison is required for each earlier and later position in the pattern. The host itself also satisfies the Cayley image condition.",
+      "nonvacuity": "A pattern contains itself using the identity selection. A host shorter than a positive-length pattern avoids it, so the predicate distinguishes actual cases.",
+      "quantifiers": "Containment quantifies existentially over the position map and universally over ordered pairs of pattern positions inside that one selection.",
+      "scope_and_credit": "The strict positions and both comparison equivalences are the definition of containment on printed journal page 280.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Impossible host strata have cardinality zero on both sides. The empty-host stratum follows the image and subsequence definitions.",
+      "clause": "all-strata-cardinality-premise",
+      "conclusion": "This condition is the antecedent for the full family of content-preserving bijections. Lean retains the direction of the conjecture.",
+      "definitions": "The two natural cardinalities count the respective finite types of avoiding surjections at the same fixed host length and exact maximum.",
+      "dependencies": "Every subtype is finite because the ambient function space has finite domain and codomain. Natural cardinality therefore gives ordinary finite counting.",
+      "hypotheses": "The premise is Cayley-max-equivalence. Equality after summing over all maxima would omit the strata required in the source.",
+      "nonvacuity": "Identical patterns satisfy every equality. The two distinct patterns with orders twelve and twenty-one also satisfy the equalities by reversal of hosts.",
+      "quantifiers": "The equality is quantified over every pair of natural host indices before the implication. A single local equality would give a different premise.",
+      "scope_and_credit": "The premise is the relation named Cayley-max-equivalence on printed page 293, used as the antecedent of Conjecture Eight dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When both avoider types are empty the empty bijection suffices. At zero length and maximum zero they are both empty or both singletons, according to the common pattern length.",
+      "clause": "per-stratum-bijection",
+      "conclusion": "The chosen equivalence is the witness to which the following preservation condition applies for every host word and letter.",
+      "definitions": "An equivalence between the two avoider types is a bijection with an inverse. Its direction is from the avoiders of the first pattern to the avoiders of the second.",
+      "dependencies": "The equivalence type expresses a bijection without demanding a canonical map, a computable algorithm, or naturality between distinct host strata.",
+      "hypotheses": "The existence of these maps is conditional on the shared hypothesis of equal counts in every host stratum, for the same two Cayley patterns.",
+      "nonvacuity": "At host length two and maximum two the reversal example has a singleton avoider on each side. The requirement can therefore concern actual words.",
+      "quantifiers": "For every host length and exact maximum separately, the conclusion existentially quantifies one equivalence for that fixed pair of indices.",
+      "scope_and_credit": "This existential bijection is the first part of strong Cayley equivalence as defined on printed page 293 and asked for on page 295.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the alphabet is empty the letter condition is vacuous, as required for the empty multiset. The bijection itself is still required.",
+      "clause": "content-preservation",
+      "conclusion": "Every image word has the same multiplicity of each letter as its source word. Preserving only the set of occurring letters would be weaker.",
+      "definitions": "The subtype of positions carrying the specified letter counts its multiplicity. Equality for every letter is equality of the entire letter multiset.",
+      "dependencies": "The count of each letter is a cardinality of a finite position subtype. This formalization needs no extra compatibility relation or literature lemma.",
+      "hypotheses": "The two counts use the same host length, the same letter type and the same letter. Letters outside the host alphabet occur in neither word.",
+      "nonvacuity": "At length three and maximum two there are distinct contents with the same set of letters. For instance, the words one one two and one two two have different multiplicities.",
+      "quantifiers": "The condition ranges over every source avoider and every available letter after one bijection has been chosen for the host stratum.",
+      "scope_and_credit": "Printed page 293 defines content as the multiset of letters. The limited result cited on page 295 covers pattern lengths at most six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7bcc1a15a40fc878672144c011cfdc9ab20771caf44cc1519d1c08fdcbdef5c7",
+  "repository": "lean4human/L4H-20261211-080454-C852-ContentPreservingEquivalenceForCayleyPatternAvoidance",
+  "reviewer_operation": "site-review-XKWaPdZ3yxCjgJWjywJ3HqF3UQSn4SZMKBVC29Xl7kY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal definitions on printed pages 278, 280 and 293 and the preamble and Conjecture Eight dot Five on printed page 295 account for all six clauses. They specify the common pattern length, exact host maximum, scattered containment with ties, universal count equality, a separately chosen bijection for each host stratum and preservation of every letter multiplicity. The note on patterns of length at most six gives partial credit. No bound on pattern length is a premise of the conjecture.",
+  "source_digest": "3966fef39b1714a04591aa72041b4b4026a235f6028d3364b9eee2863c060a9e",
+  "target_id": "proposition"
+}
