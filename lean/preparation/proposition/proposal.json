@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ and $q$ be Cayley permutation patterns of the same length.",
+      "id": "pattern-domain",
+      "lean_fragment": "  ∀ (m a b : ℕ) (p : Fin m → Fin a) (q : Fin m → Fin b),\n    Function.Surjective p →\n    Function.Surjective q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[k]=\\{1,\\ldots,k\\}$, with $[0]=\\varnothing$. A Cayley permutation of length $n$ and exact maximum $k$ is a word whose set of letters is exactly $[k]$. The empty word belongs to the class $n=k=0$.",
+      "id": "host-exact-maximum",
+      "lean_fragment": "{word : Fin n → Fin k //\n      Function.Surjective word ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word $w=w_1\\cdots w_n$ contains a pattern $p=p_1\\cdots p_m$ if there exist positions $1\\le i_1<\\cdots<i_m\\le n$ such that, for every $1\\le r<s\\le m$, both $w_{i_r}<w_{i_s}\\iff p_r<p_s$ and $w_{i_r}=w_{i_s}\\iff p_r=p_s$. It avoids $p$ if there is no such subsequence.",
+      "id": "scattered-containment-and-avoidance",
+      "lean_fragment": "        ¬ (∃ positions : Fin m → Fin n,\n          StrictMono positions ∧\n            ∀ i j : Fin m, i < j →\n              ((word (positions i) < word (positions j) ↔ p i < p j) ∧\n               (word (positions i) = word (positions j) ↔ p i = p j)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that\n$$\n\\lvert\\mathrm{Cay}_k(p)[n]\\rvert=\\lvert\\mathrm{Cay}_k(q)[n]\\rvert\n\\qquad\\text{for every }n,k\\ge 0.\n$$",
+      "id": "all-strata-cardinality-premise",
+      "lean_fragment": "    (∀ n k : ℕ, Nat.card (avoiders m a p n k) = Nat.card (avoiders m b q n k)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there, for every $n,k\\ge 0$, exist a bijection\n$$\nf_{n,k}\\colon\\mathrm{Cay}_k(p)[n]\\longrightarrow\\mathrm{Cay}_k(q)[n]\n$$",
+      "id": "per-stratum-bijection",
+      "lean_fragment": "    ∀ n k : ℕ,\n      ∃ e : avoiders m a p n k ≃ avoiders m b q n k,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that, for every $w\\in\\mathrm{Cay}_k(p)[n]$ and every $a\\in[k]$, the letter $a$ occurs equally often in $w$ and $f_{n,k}(w)$? Equivalently, does Cayley-max-equivalence imply strong Cayley equivalence?",
+      "id": "content-preservation",
+      "lean_fragment": "        ∀ (word : avoiders m a p n k) (letter : Fin k),\n          Nat.card {i : Fin n // word.val i = letter} =\n            Nat.card {i : Fin n // (e word).val i = letter}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-61baff2d0c632284e7f6c5eca8cb186209054471",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full implication for two arbitrary Cayley patterns of a common length by requiring a bijection in each host stratum that preserves every letter multiplicity.",
+      "credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst and Hannah Golab posed the Cayley conjecture. Jelínek and Mansour established the corresponding result for words for pattern lengths at most six. The journal article transfers that case to Cayley permutations.",
+      "motivation": "Counts split by word length and exact largest letter are coarser than counts split by the multiplicity of every letter. The conjecture asks whether agreement of the coarser counts forces agreement for every fixed multiset of letters.",
+      "statement": "Let $p$ and $q$ be Cayley permutation patterns of the same length. For every pair of nonnegative integers $n$ and $k$, let $\\mathrm{Cay}_k(p)[n]$ be the set of length-$n$ Cayley permutations with maximum letter exactly $k$ that avoid $p$, and define $\\mathrm{Cay}_k(q)[n]$ likewise.\n\nSuppose that\n$$\n\\lvert\\mathrm{Cay}_k(p)[n]\\rvert=\\lvert\\mathrm{Cay}_k(q)[n]\\rvert\n\\qquad\\text{for every }n,k\\ge 0.\n$$\nMust there, for every $n,k\\ge 0$, exist a bijection\n$$\nf_{n,k}\\colon\\mathrm{Cay}_k(p)[n]\\longrightarrow\\mathrm{Cay}_k(q)[n]\n$$\nsuch that, for every $w\\in\\mathrm{Cay}_k(p)[n]$ and every $a\\in[k]$, the letter $a$ occurs equally often in $w$ and $f_{n,k}(w)$? Equivalently, does Cayley-max-equivalence imply strong Cayley equivalence?",
+      "title": "Content-preserving equivalence for Cayley pattern avoidance"
+    },
+    "zh": {
+      "contribution": "形式化目标覆盖任意两个同长的 Cayley 模式。若两者在每种宿主长度和确切最大字母下的规避数都相同，就要求在每一类内存在逐字母保持出现次数的双射。",
+      "credit": "Giulio Cerbai、Anders Claesson、Dana C. Ernst 和 Hannah Golab 提出这项 Cayley 猜想。Jelínek 和 Mansour 证明了模式长度至多六时的普通字对应结果。期刊原文将这个有界情形转移到 Cayley 排列。",
+      "motivation": "按字长和确切最大字母统计的规避数，比分别按每个字母的出现次数统计更粗。这个猜想问，较粗的计数全部相同，是否足以保证每个固定字母多重集内的计数也相同。",
+      "statement": "设 $p$ 和 $q$ 是长度相同的 Cayley 排列模式。对每对非负整数 $n$ 和 $k$，以 $\\mathrm{Cay}_k(p)[n]$ 表示长度为 $n$、最大字母恰为 $k$ 且规避 $p$ 的 Cayley 排列集合，并同样定义 $\\mathrm{Cay}_k(q)[n]$。\n\n假设\n$$\n\\lvert\\mathrm{Cay}_k(p)[n]\\rvert=\\lvert\\mathrm{Cay}_k(q)[n]\\rvert\n\\qquad\\text{对所有 }n,k\\ge 0\\text{ 都成立}.\n$$\n是否对每对 $n,k\\ge 0$ 都存在双射\n$$\nf_{n,k}\\colon\\mathrm{Cay}_k(p)[n]\\longrightarrow\\mathrm{Cay}_k(q)[n]\n$$\n使得对每个 $w\\in\\mathrm{Cay}_k(p)[n]$ 和每个 $a\\in[k]$，字母 $a$ 在 $w$ 与 $f_{n,k}(w)$ 中的出现次数相同？换言之，Cayley 最大值等价是否蕴含强 Cayley 等价？",
+      "title": "Cayley 模式规避的保字母多重集等价性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080454-C852-ContentPreservingEquivalenceForCayleyPatternAvoidance",
+  "review_scope": {
+    "boundary_cases": "In the zero-length, zero-maximum stratum the host is the empty word, which contains the empty pattern and avoids every positive-length pattern. Incompatible length and alphabet sizes give empty strata on both sides.",
+    "correspondence": {
+      "conclusion": "For every pair of host indices there exists a bijection between the two avoidance sets. For each word and each letter, the number of occurrences of that letter is unchanged by the bijection.",
+      "correspondence": "Shifting finite indices and ranks up by one preserves order and equality. The avoiding-surjection subtype is the journal stratum, and agreement of all letter-fiber cardinalities is precisely the preservation of the multiset of letters.",
+      "definitions": "Surjections onto an initial ranked alphabet model Cayley words with the exact maximum. A strictly increasing position map with the two pairwise comparison equivalences models containment. Letter fibers give multiplicities.",
+      "hypotheses": "The patterns have a common length and are Cayley permutations. Their avoidance counts agree separately at every independently chosen host length and exact maximum.",
+      "reviewer": "site-review-XKWaPdZ3yxCjgJWjywJ3HqF3UQSn4SZMKBVC29Xl7kY",
+      "scope": "The target keeps the full conjecture of the original journal authors. The word-equivalence reformulation has the same scope by the two transfer propositions. The known length bound gives partial coverage.",
+      "source_statement": "The journal preamble and Conjecture Eight dot Five ask whether Cayley-max-equivalence implies strong Cayley equivalence for two Cayley patterns of the same length."
+    },
+    "dependencies": "The formal proposition imports Mathlib and uses finite ranks, function surjectivity, strict monotonicity, finite cardinality and equivalences. The paper supplies the mathematical definitions and the statement independently of the restricted result.",
+    "domains": "All length and alphabet-size indices are natural numbers. Both pattern alphabets are permitted independently. The two avoider types are finite subtypes of the same host function space at each chosen pair of host indices.",
+    "nonvacuity": "Equal patterns satisfy the premise, and reversing hosts supplies a distinct example for the two orders on two different letters. Different multiplicities can occur at a fixed length and exact maximum.",
+    "preparer": "site-publication-61baff2d0c632284e7f6c5eca8cb186209054471",
+    "reviewer": "site-review-XKWaPdZ3yxCjgJWjywJ3HqF3UQSn4SZMKBVC29Xl7kY",
+    "source_sha256": "3966fef39b1714a04591aa72041b4b4026a235f6028d3364b9eee2863c060a9e",
+    "target_digest": "de71bdf4de7bdb3343d35199459e25c6d441c6af24e75567be0673b24a10993d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Cerbai",
+      "Anders Claesson",
+      "Dana C. Ernst",
+      "Hannah Golab"
+    ],
+    "locator": "Section Eight, Conjecture Eight dot Five, printed page 295. The two equivalences and the exact maximum convention are defined on printed page 293.",
+    "path": "README.md",
+    "prior_credit": "Cerbai, Claesson, Ernst and Golab pose the Cayley conjecture. They credit Jelínek and Mansour for the corresponding word equivalences and the result for patterns of length at most six. The journal article transfers that result to Cayley permutations using Propositions Eight dot Three and Eight dot Four.",
+    "revision": "61baff2d0c632284e7f6c5eca8cb186209054471",
+    "sha256": "3966fef39b1714a04591aa72041b4b4026a235f6028d3364b9eee2863c060a9e"
+  },
+  "source_digest": "3966fef39b1714a04591aa72041b4b4026a235f6028d3364b9eee2863c060a9e",
+  "sources": {
+    "README.md": {
+      "sha256": "3966fef39b1714a04591aa72041b4b4026a235f6028d3364b9eee2863c060a9e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let avoiders (m a : ℕ) (p : Fin m → Fin a) (n k : ℕ) : Type :=\n    {word : Fin n → Fin k //\n      Function.Surjective word ∧\n        ¬ (∃ positions : Fin m → Fin n,\n          StrictMono positions ∧\n            ∀ i j : Fin m, i < j →\n              ((word (positions i) < word (positions j) ↔ p i < p j) ∧\n               (word (positions i) = word (positions j) ↔ p i = p j)))}\n  ∀ (m a b : ℕ) (p : Fin m → Fin a) (q : Fin m → Fin b),\n    Function.Surjective p →\n    Function.Surjective q →\n    (∀ n k : ℕ, Nat.card (avoiders m a p n k) = Nat.card (avoiders m b q n k)) →\n    ∀ n k : ℕ,\n      ∃ e : avoiders m a p n k ≃ avoiders m b q n k,\n        ∀ (word : avoiders m a p n k) (letter : Fin k),\n          Nat.card {i : Fin n // word.val i = letter} =\n            Nat.card {i : Fin n // (e word).val i = letter}\n",
+    "state": "preparing",
+    "target_digest": "de71bdf4de7bdb3343d35199459e25c6d441c6af24e75567be0673b24a10993d"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "本猜想问，按宿主长度和确切最大字母统计的规避数，是否足以确定每个给定字母多重集内的规避数。所要求的双射保留每个字母的出现次数。"
         }
       },
+      "review": {
+        "boundary_cases": "In the zero-length, zero-maximum stratum the host is the empty word, which contains the empty pattern and avoids every positive-length pattern. Incompatible length and alphabet sizes give empty strata on both sides.",
+        "correspondence": {
+          "conclusion": "For every pair of host indices there exists a bijection between the two avoidance sets. For each word and each letter, the number of occurrences of that letter is unchanged by the bijection.",
+          "correspondence": "Shifting finite indices and ranks up by one preserves order and equality. The avoiding-surjection subtype is the journal stratum, and agreement of all letter-fiber cardinalities is precisely the preservation of the multiset of letters.",
+          "definitions": "Surjections onto an initial ranked alphabet model Cayley words with the exact maximum. A strictly increasing position map with the two pairwise comparison equivalences models containment. Letter fibers give multiplicities.",
+          "hypotheses": "The patterns have a common length and are Cayley permutations. Their avoidance counts agree separately at every independently chosen host length and exact maximum.",
+          "reviewer": "site-review-XKWaPdZ3yxCjgJWjywJ3HqF3UQSn4SZMKBVC29Xl7kY",
+          "scope": "The target keeps the full conjecture of the original journal authors. The word-equivalence reformulation has the same scope by the two transfer propositions. The known length bound gives partial coverage.",
+          "source_statement": "The journal preamble and Conjecture Eight dot Five ask whether Cayley-max-equivalence implies strong Cayley equivalence for two Cayley patterns of the same length."
+        },
+        "dependencies": "The formal proposition imports Mathlib and uses finite ranks, function surjectivity, strict monotonicity, finite cardinality and equivalences. The paper supplies the mathematical definitions and the statement independently of the restricted result.",
+        "domains": "All length and alphabet-size indices are natural numbers. Both pattern alphabets are permitted independently. The two avoider types are finite subtypes of the same host function space at each chosen pair of host indices.",
+        "evidence": {
+          "audit_sha256": "8f3a533dae3d6a3e5250c9e985361ab811fbefe6f6d4e0eb5770f3942f73e9ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7bcc1a15a40fc878672144c011cfdc9ab20771caf44cc1519d1c08fdcbdef5c7"
+        },
+        "nonvacuity": "Equal patterns satisfy the premise, and reversing hosts supplies a distinct example for the two orders on two different letters. Different multiplicities can occur at a fixed length and exact maximum.",
+        "preparer": "site-publication-61baff2d0c632284e7f6c5eca8cb186209054471",
+        "reviewer": "site-review-XKWaPdZ3yxCjgJWjywJ3HqF3UQSn4SZMKBVC29Xl7kY",
+        "source_sha256": "3966fef39b1714a04591aa72041b4b4026a235f6028d3364b9eee2863c060a9e",
+        "target_digest": "de71bdf4de7bdb3343d35199459e25c6d441c6af24e75567be0673b24a10993d"
+      },
       "source": {
         "authors": [
           "Giulio Cerbai",
@@ -37,7 +61,7 @@
         "revision": "61baff2d0c632284e7f6c5eca8cb186209054471",
         "sha256": "3966fef39b1714a04591aa72041b4b4026a235f6028d3364b9eee2863c060a9e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de71bdf4de7bdb3343d35199459e25c6d441c6af24e75567be0673b24a10993d"
     }
   }
